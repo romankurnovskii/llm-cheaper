@@ -51,6 +51,7 @@ llm-cheaper best "deepseek-chat" --json
 ```
 
 **JSON Output Schema:**
+
 ```json
 {
   "query": "deepseek-chat",
@@ -96,6 +97,7 @@ llm-cheaper similar "claude-3-5-sonnet" --limit 5 --json
 ```
 
 **JSON Output Schema:**
+
 ```json
 {
   "baseModel": {
@@ -133,6 +135,7 @@ llm-cheaper refresh
 ## Agent Decision Rubric
 
 When selecting an LLM provider:
+
 1. **Model Matching**: Pass fuzzy names (e.g. `deepseek-v3`, `gpt-4o-mini`, `claude-3-7-sonnet`); the CLI resolves the canonical model ID automatically.
 2. **Effective Cost**: The cheapest provider is ranked based on effective weighted token usage:
    $$\text{Score} = (\text{Input} \times 0.7) + (\text{Output} \times 0.3)$$

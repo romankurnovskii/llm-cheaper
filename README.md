@@ -48,6 +48,7 @@ llm-price best deepseek-chat
 ```
 
 Output:
+
 ```text
 🔍 Model: DeepSeek V3/Deepseek Chat (deepseek/deepseek-chat)
 Found across 6 provider(s):
@@ -81,6 +82,7 @@ llm-cheaper similar claude-3-5-sonnet
 ```
 
 Output:
+
 ```text
 🎯 Base Model: Claude-Sonnet-3.5 (anthropic/claude-3-5-sonnet-20241022)
    Base Cost: $2.6 in / $13 out on poe
@@ -96,6 +98,7 @@ ALLaM-2-7b                groq         Free/0        Free/0         🟢 -100%  
 ```
 
 For agent scripts:
+
 ```bash
 llm-cheaper similar claude-3-5-sonnet --json
 ```
