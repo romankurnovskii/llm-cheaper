@@ -25,7 +25,7 @@
     "commander": "15.1.0"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.9",
+    "@biomejs/biome": "2.6.10",
     "@changesets/changelog-github": "1.0.1",
     "@changesets/cli": "3.1.0",
     "@types/node": "26.6.6",
