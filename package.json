@@ -1,6 +1,6 @@
 {
   "name": "llm-cheaper",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "packageManager": "npm@10.9.8",
   "description": "CLI tool to find the cheapest LLM providers and discover cheaper similar models across 230+ providers",
   "license": "MIT",
@@ -25,15 +25,15 @@
     "commander": "15.1.0"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.10",
+    "@biomejs/biome": "2.6.11",
     "@changesets/changelog-github": "2.0.1",
     "@changesets/cli": "3.2.0",
-    "@types/node": "26.6.11",
+    "@types/node": "26.6.12",
     "husky": "^9.1.7",
-    "lint-staged": "^17.6.3",
+    "lint-staged": "^17.7.1",
     "tsx": "4.23.16",
-    "typescript": "7.0.2",
-    "vite": "^8.4.2",
+    "typescript": "7.1.2",
+    "vite": "^8.4.4",
     "vitest": "5.1.2"
   },
   "exports": {

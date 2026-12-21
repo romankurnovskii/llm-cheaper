@@ -35,3 +35,8 @@ jobs:
       - name: Create Release Changesets
         id: changesets
         uses: changesets/action@v2
+        with:
+          publish-script: npm run release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
