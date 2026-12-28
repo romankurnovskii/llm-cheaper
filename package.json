@@ -1,6 +1,7 @@
 {
   "name": "llm-cheaper",
   "version": "1.0.1",
+  "packageManager": "npm@11.21.3",
   "description": "CLI tool to find the cheapest LLM providers and discover cheaper similar models across 230+ providers",
   "license": "MIT",
   "type": "module",
