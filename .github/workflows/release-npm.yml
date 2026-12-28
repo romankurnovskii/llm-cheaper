@@ -1,16 +1,32 @@
-name: Release NPM
+name: Release NPM (manual fallback)
 
+# Changesets on main (.github/workflows/release-github.yml) is the ONLY
+# automatic publisher. This workflow is a guarded manual fallback for when a
+# changesets publish fails or a recovery publish is needed:
+#   - manual dispatch only; requires publish=true and ref main
+#   - skips if the package.json version is already on npm
+# Keep the filename: the npm Trusted Publisher entry is bound to it.
 on:
-  push:
-    tags:
-      - "v*"
   workflow_dispatch:
+    inputs:
+      publish:
+        description: "Publish package.json version to npm if not already published"
+        required: true
+        default: false
+        type: boolean
+
+concurrency:
+  group: release-npm-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   build-and-publish:
+    # A bare dispatch (publish=false) or a dispatch from another branch does
+    # nothing: never publish whatever package.json happens to hold there.
+    if: inputs.publish == true && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: read
       id-token: write
     steps:
       - name: Checkout code
@@ -31,5 +47,21 @@ jobs:
       - name: Test
         run: npm run test
 
+      - name: Get version
+        id: version
+        run: echo "version=$(jq -r .version package.json)" >> "$GITHUB_OUTPUT"
+
+      - name: Check if version already published
+        id: check
+        run: |
+          PUBLISHED=$(npm view "llm-cheaper@${{ steps.version.outputs.version }}" version 2>/dev/null || true)
+          if [ "$PUBLISHED" = "${{ steps.version.outputs.version }}" ]; then
+            echo "should_publish=false" >> "$GITHUB_OUTPUT"
+            echo "Version ${{ steps.version.outputs.version }} already published — skipping publish."
+          else
+            echo "should_publish=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Publish to NPM
+        if: steps.check.outputs.should_publish == 'true'
         run: npm publish --access public

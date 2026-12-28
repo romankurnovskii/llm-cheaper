@@ -5,9 +5,11 @@ on:
     branches:
       - main
 
+# Never cancel a run that may be mid-publish: a killed npm publish can leave
+# the release half-done. Queue instead.
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   release:
